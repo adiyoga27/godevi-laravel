@@ -2,10 +2,10 @@
 @section('content')
 
 @php
-    $desc = ($event->translate->isNotEmpty() && App::getLocale() == 'id') ? $event->translate[0]->description : $event->description;
-    $itinerary = ($event->translate->isNotEmpty() && App::getLocale() == 'id') ? ($event->translate[0]->itinerary ?? null) : $event->itinerary;
-    $inclusion = ($event->translate->isNotEmpty() && App::getLocale() == 'id') ? ($event->translate[0]->inclusion ?? null) : $event->inclusion;
-    $additional = ($event->translate->isNotEmpty() && App::getLocale() == 'id') ? ($event->translate[0]->additional ?? null) : $event->additional;
+    $desc = ($event->translations->isNotEmpty() && App::getLocale() == 'id') ? $event->translations->first()->description : $event->description;
+    $itinerary = ($event->translations->isNotEmpty() && App::getLocale() == 'id') ? ($event->translations->first()->itinerary ?? null) : $event->itinerary;
+    $inclusion = ($event->translations->isNotEmpty() && App::getLocale() == 'id') ? ($event->translations->first()->inclusion ?? null) : $event->inclusion;
+    $additional = ($event->translations->isNotEmpty() && App::getLocale() == 'id') ? ($event->translations->first()->additional ?? null) : $event->additional;
 @endphp
 
 <section style="position:relative; min-height:500px; display:flex; align-items:flex-end; background:url('{{ asset('storage/events/' . $event->default_img) }}') center/cover; padding:140px 0 60px;">
@@ -68,9 +68,9 @@
                     <div class="card-body" style="padding:28px;">
                         <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:20px;">Book This Event</h3>
                         <div style="margin-bottom:20px;">
-                            @if($event->disc)
+                            @if($event->discount)
                                 <span style="text-decoration:line-through; color:var(--gray); font-size:.85rem;">Rp {{ number_format($event->price,0,',','.') }}</span>
-                                <div class="card-price" style="color:#dc2626;">Rp {{ number_format($event->disc,0,',','.') }} <small>/ Person</small></div>
+                                <div class="card-price" style="color:#dc2626;">Rp {{ number_format($event->discount,0,',','.') }} <small>/ Person</small></div>
                             @elseif($event->is_free ?? false)
                                 <div class="card-price">Free</div>
                             @else
@@ -151,7 +151,7 @@
                         <span><i class="bi bi-geo-alt"></i> {{ $rec->location }}</span>
                     </div>
                     <div class="card-price">
-                        @if($rec->is_free ?? false) Free @else Rp {{ number_format($rec->disc ?: $rec->price,0,',','.') }} @endif
+                        @if($rec->is_free ?? false) Free @else Rp {{ number_format($rec->discount ?: $rec->price,0,',','.') }} @endif
                     </div>
                 </div>
                 <div class="card-footer">

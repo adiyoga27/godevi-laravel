@@ -2,12 +2,12 @@
 @section('content')
 
 @php
-    $localeId = App::getLocale() == 'id' && $package->translate && $package->translate->isNotEmpty();
-    $desc = $localeId ? ($package->translate[0]->desc ?? $package->description ?? '') : ($package->description ?? $package->desc ?? '');
-    $itineraries = $localeId ? ($package->translate[0]->itineraries ?? $package->itineraries ?? '') : ($package->itineraries ?? '');
-    $inclusion = $localeId ? ($package->translate[0]->inclusion ?? $package->inclusion ?? '') : ($package->inclusion ?? '');
-    $terms = $localeId ? ($package->translate[0]->terms ?? $package->terms ?? '') : ($package->terms ?? '');
-    $duration = $localeId ? ($package->translate[0]->duration ?? $package->duration ?? '') : ($package->duration ?? '');
+    $localeId = App::getLocale() == 'id' && $package->translations->isNotEmpty() && $package->translations->isNotEmpty();
+    $desc = $localeId ? ($package->translations->first()->description ?? $package->description ?? '') : ($package->description ?? $package->description ?? '');
+    $itineraries = $localeId ? ($package->translations->first()->itineraries ?? $package->itineraries ?? '') : ($package->itineraries ?? '');
+    $inclusion = $localeId ? ($package->translations->first()->inclusion ?? $package->inclusion ?? '') : ($package->inclusion ?? '');
+    $terms = $localeId ? ($package->translations->first()->terms ?? $package->terms ?? '') : ($package->terms ?? '');
+    $duration = $localeId ? ($package->translations->first()->duration ?? $package->duration ?? '') : ($package->duration ?? '');
 @endphp
 
 <section style="position:relative; min-height:500px; display:flex; align-items:flex-end; background:url('{{ asset('storage/packages/' . $package->default_img) }}') center/cover; padding:140px 0 60px;">
@@ -37,9 +37,9 @@
                             <div>
                                 <div style="font-size:.82rem; color:var(--gray); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px;">Price per Person</div>
                                 <div style="font-size:1.5rem; font-weight:700;">
-                                    @if($package->disc > 0)
+                                    @if($package->discount > 0)
                                         <span style="text-decoration:line-through; color:var(--gray); font-size:.85rem; font-weight:400;">Rp {{ number_format($package->price,0,',','.') }}</span><br>
-                                        <span style="color:#dc2626;">Rp {{ number_format($package->disc,0,',','.') }}</span>
+                                        <span style="color:#dc2626;">Rp {{ number_format($package->discount,0,',','.') }}</span>
                                     @elseif($package->is_free ?? false)
                                         Free
                                     @else
@@ -104,9 +104,9 @@
                     <div class="card-body" style="padding:28px;">
                         <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:20px;">Book This Package</h3>
                         <div style="margin-bottom:20px;">
-                            @if($package->disc > 0)
+                            @if($package->discount > 0)
                                 <span style="text-decoration:line-through; color:var(--gray); font-size:.85rem;">Rp {{ number_format($package->price,0,',','.') }}</span>
-                                <div class="card-price" style="color:#dc2626;">Rp {{ number_format($package->disc,0,',','.') }} <small>/ Person</small></div>
+                                <div class="card-price" style="color:#dc2626;">Rp {{ number_format($package->discount,0,',','.') }} <small>/ Person</small></div>
                             @elseif($package->is_free ?? false)
                                 <div class="card-price">Free</div>
                             @else
@@ -157,7 +157,7 @@
                                 <div style="font-weight:600; font-size:.88rem; line-height:1.35; margin-bottom:4px;">{{ $rec->name }}</div>
                                 <div style="font-size:.78rem; color:var(--gray);">
                                     {{ $rec->cat_name ?? $rec->category->name ?? '' }}
-                                    @if($rec->is_free ?? false) &middot; Free @else &middot; Rp {{ number_format($rec->disc ?: $rec->price,0,',','.') }} @endif
+                                    @if($rec->is_free ?? false) &middot; Free @else &middot; Rp {{ number_format($rec->discount ?: $rec->price,0,',','.') }} @endif
                                 </div>
                             </div>
                         </a>
@@ -193,7 +193,7 @@
                         <span><i class="bi bi-clock"></i> {{ $rec->cat_name ?? $rec->category->name ?? '' }}</span>
                     </div>
                     <div class="card-price">
-                        @if($rec->is_free ?? false) Free @else Rp {{ number_format($rec->disc ?: $rec->price,0,',','.') }} @endif <small>/ Person</small>
+                        @if($rec->is_free ?? false) Free @else Rp {{ number_format($rec->discount ?: $rec->price,0,',','.') }} @endif <small>/ Person</small>
                     </div>
                 </div>
                 <div class="card-footer">

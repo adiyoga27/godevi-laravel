@@ -2,11 +2,11 @@
 @section('content')
 
 @php
-    $desc = ($homestay->translate && $homestay->translate->isNotEmpty() && App::getLocale() == 'id') ? $homestay->translate[0]->description : ($homestay->description ?? '');
-    $loc = ($homestay->translate && $homestay->translate->isNotEmpty() && App::getLocale() == 'id') ? ($homestay->translate[0]->location ?? null) : $homestay->location;
-    $facilities = ($homestay->translate && $homestay->translate->isNotEmpty() && App::getLocale() == 'id') ? ($homestay->translate[0]->facilities ?? null) : $homestay->facilities;
-    $activities = ($homestay->translate && $homestay->translate->isNotEmpty() && App::getLocale() == 'id') ? ($homestay->translate[0]->additional_activities ?? null) : $homestay->additional_activities;
-    $notes = ($homestay->translate && $homestay->translate->isNotEmpty() && App::getLocale() == 'id') ? ($homestay->translate[0]->additional_notes ?? null) : $homestay->additional_notes;
+    $desc = ($homestay->translations->isNotEmpty() && $homestay->translations->isNotEmpty() && App::getLocale() == 'id') ? $homestay->translations->first()->description : ($homestay->description ?? '');
+    $loc = ($homestay->translations->isNotEmpty() && $homestay->translations->isNotEmpty() && App::getLocale() == 'id') ? ($homestay->translations->first()->location ?? null) : $homestay->location;
+    $facilities = ($homestay->translations->isNotEmpty() && $homestay->translations->isNotEmpty() && App::getLocale() == 'id') ? ($homestay->translations->first()->facilities ?? null) : $homestay->facilities;
+    $activities = ($homestay->translations->isNotEmpty() && $homestay->translations->isNotEmpty() && App::getLocale() == 'id') ? ($homestay->translations->first()->additional_activities ?? null) : $homestay->additional_activities;
+    $notes = ($homestay->translations->isNotEmpty() && $homestay->translations->isNotEmpty() && App::getLocale() == 'id') ? ($homestay->translations->first()->additional_notes ?? null) : $homestay->additional_notes;
 @endphp
 
 <section style="position:relative; min-height:500px; display:flex; align-items:flex-end; background:url('{{ asset('storage/homestays/' . $homestay->default_img) }}') center/cover; padding:140px 0 60px;">
@@ -36,9 +36,9 @@
                             <div>
                                 <div style="font-size:.82rem; color:var(--gray); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px;">Price per Night</div>
                                 <div style="font-size:1.5rem; font-weight:700;">
-                                    @if($homestay->disc)
+                                    @if($homestay->discount)
                                         <span style="text-decoration:line-through; color:var(--gray); font-size:.85rem; font-weight:400;">Rp {{ number_format($homestay->price,0,',','.') }}</span><br>
-                                        <span style="color:#dc2626;">Rp {{ number_format($homestay->disc,0,',','.') }}</span>
+                                        <span style="color:#dc2626;">Rp {{ number_format($homestay->discount,0,',','.') }}</span>
                                     @elseif($homestay->is_free ?? false)
                                         Free
                                     @else
@@ -109,9 +109,9 @@
                     <div class="card-body" style="padding:28px;">
                         <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:20px;">Book This Homestay</h3>
                         <div style="margin-bottom:20px;">
-                            @if($homestay->disc)
+                            @if($homestay->discount)
                                 <span style="text-decoration:line-through; color:var(--gray); font-size:.85rem;">Rp {{ number_format($homestay->price,0,',','.') }}</span>
-                                <div class="card-price" style="color:#dc2626;">Rp {{ number_format($homestay->disc,0,',','.') }} <small>/ Night</small></div>
+                                <div class="card-price" style="color:#dc2626;">Rp {{ number_format($homestay->discount,0,',','.') }} <small>/ Night</small></div>
                             @elseif($homestay->is_free ?? false)
                                 <div class="card-price">Free</div>
                             @else
@@ -165,7 +165,7 @@
                             <div>
                                 <div style="font-weight:600; font-size:.88rem; line-height:1.35; margin-bottom:4px;">{{ $rec->name }}</div>
                                 <div style="font-size:.78rem; color:var(--gray);">
-                                    @if($rec->is_free ?? false) Free @else Rp {{ number_format($rec->disc ?: $rec->price,0,',','.') }} @endif / Night
+                                    @if($rec->is_free ?? false) Free @else Rp {{ number_format($rec->discount ?: $rec->price,0,',','.') }} @endif / Night
                                 </div>
                             </div>
                         </a>
@@ -201,7 +201,7 @@
                         <span><i class="bi bi-geo-alt"></i> {{ $rec->location }}</span>
                     </div>
                     <div class="card-price">
-                        @if($rec->is_free ?? false) Free @else Rp {{ number_format($rec->disc ?: $rec->price,0,',','.') }} @endif <small>/ Night</small>
+                        @if($rec->is_free ?? false) Free @else Rp {{ number_format($rec->discount ?: $rec->price,0,',','.') }} @endif <small>/ Night</small>
                     </div>
                 </div>
                 <div class="card-footer">

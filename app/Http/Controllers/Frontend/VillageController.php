@@ -18,7 +18,7 @@ class VillageController extends Controller
 
     public function show(string $slug, SeoService $seo)
     {
-        $village = VillageDetail::active()->where('slug', $slug)->firstOrFail();
+        $village = VillageDetail::where('slug', $slug)->firstOrFail();
         $seo->set($village->village_name, $village->meta_description ?? $village->description, $village->default_img);
 
         $events = Event::active()->where('village_id', $village->id)->take(6)->get();

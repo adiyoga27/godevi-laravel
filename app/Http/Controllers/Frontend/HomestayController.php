@@ -34,7 +34,7 @@ class HomestayController extends Controller
 
     public function show(string $slug, SeoService $seo)
     {
-        $homestay = Homestay::active()->where('slug', $slug)
+        $homestay = Homestay::where('slug', $slug)
             ->with(['category', 'village', 'translations', 'images', 'reviews' => fn($q) => $q->approved()])
             ->withAvg('reviews as avg_rating', 'rating')
             ->withCount('reviews')

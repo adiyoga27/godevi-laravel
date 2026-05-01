@@ -4,7 +4,7 @@
 @php
     $villageName = $village->village_detail->village_name ?? $village->village_name ?? '';
     $villageAddress = $village->village_detail->village_address ?? $village->village_address ?? '';
-    $villageDesc = $village->village_detail->desc ?? $village->description ?? '';
+    $villageDesc = $village->description ?? $village->description ?? '';
     $villageImg = $village->avatar ? asset('storage/users/' . $village->avatar) : asset('storage/villages/' . ($village->default_img ?? 'default.jpg'));
     $eventsCount = $village->events ? $village->events->count() : 0;
     $homestaysCount = $village->homestays ? $village->homestays->count() : 0;
@@ -84,12 +84,12 @@
                             <span><i class="bi bi-people"></i> Per Person</span>
                         </div>
                         <p style="font-size:.88rem; color:var(--gray); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
-                            {{ strip_tags(substr($pack->desc ?? $pack->description ?? '', 0, 120)) }}.
+                            {{ strip_tags(substr($pack->description ?? $pack->description ?? '', 0, 120)) }}.
                         </p>
                         <div class="card-price" style="margin-top:8px;">
-                            @if($pack->disc > 0)
+                            @if($pack->discount > 0)
                                 <span style="text-decoration:line-through; color:var(--gray); font-size:.8rem; font-weight:400;">Rp {{ number_format($pack->price,0,',','.') }}</span>
-                                <span style="color:#dc2626;">Rp {{ number_format($pack->disc,0,',','.') }}</span>
+                                <span style="color:#dc2626;">Rp {{ number_format($pack->discount,0,',','.') }}</span>
                             @elseif($pack->is_free ?? false)
                                 Free
                             @else

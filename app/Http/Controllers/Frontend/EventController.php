@@ -40,7 +40,7 @@ class EventController extends Controller
 
     public function show(string $slug, SeoService $seo)
     {
-        $event = Event::active()->where('slug', $slug)
+        $event = Event::where('slug', $slug)
             ->with(['category', 'village', 'translations', 'images', 'reviews' => fn($q) => $q->approved()])
             ->withAvg('reviews as avg_rating', 'rating')
             ->withCount('reviews')

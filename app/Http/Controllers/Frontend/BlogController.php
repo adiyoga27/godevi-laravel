@@ -31,7 +31,7 @@ class BlogController extends Controller
 
     public function show(string $slug, SeoService $seo)
     {
-        $post = BlogPost::published()->where('slug', $slug)
+        $post = BlogPost::where('slug', $slug)
             ->with(['author', 'category', 'tags', 'comments' => fn($q) => $q->where('is_approved', true)->whereNull('parent_id')])
             ->firstOrFail();
 

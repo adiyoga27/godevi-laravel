@@ -24,12 +24,13 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
 Route::get('/robots.txt', [SitemapController::class, 'robots']);
 
-// Locale Switcher
 Route::get('/locale/{locale}', function ($locale) {
-    Session::put('locale', $locale);
-    App::setLocale($locale);
-    return redirect()->back();
-});
+    if (in_array($locale, ['en', 'id'])) {
+        Session::put('locale', $locale);
+        App::setLocale($locale);
+    }
+    return redirect(url()->previous('/'));
+})->name('locale.switch');
 
 // Static Pages
 Route::get('/services', [PageController::class, 'services'])->name('services');

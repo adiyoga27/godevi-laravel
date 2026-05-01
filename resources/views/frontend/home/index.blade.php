@@ -1,15 +1,38 @@
 ﻿@extends('layouts.app')
 @section('content')
 
-{{-- HERO --}}
-<section class="hero">
-    <div class="hero-content">
-        <h1>Authentic <span>Village</span> Experience</h1>
-        <p>Discover Bali's hidden village gems. Experience authentic culture, traditional ceremonies, and warm hospitality. Your journey to real Bali starts here.</p>
-        <div class="hero-buttons">
-            <a href="{{ route('villages.index') }}" class="btn btn-red btn-lg">Explore Villages</a>
-            <a href="{{ route('packages.index') }}" class="btn btn-outline btn-lg">View Packages</a>
+{{-- HERO SLIDER --}}
+<section class="hero-slider">
+    <div class="slider-wrapper">
+        @php
+        $slides = [
+            ['img' => 'storage/sliders/slide-1.jpg', 'title' => 'Authentic Village Experience', 'desc' => 'Discover the real Bali through its traditional villages, culture, and warm hospitality.'],
+            ['img' => 'storage/sliders/slide-2.jpg', 'title' => 'Local Economic Improvement', 'desc' => 'Empowering local communities through sustainable tourism initiatives across Bali villages.'],
+            ['img' => 'storage/sliders/slide-3.jpg', 'title' => 'Socially Responsible Tourism', 'desc' => 'Travel with purpose — respect local culture, protect the environment, and give back.'],
+            ['img' => 'storage/sliders/slide-4.jpg', 'title' => 'Worry Free Travel Service', 'desc' => 'Let us handle everything — curated experiences, trusted homestays, and seamless bookings.'],
+        ];
+        @endphp
+        @foreach($slides as $i => $slide)
+        <div class="slide {{ $i===0?'active':'' }}" id="slide{{ $i }}">
+            <img src="{{ asset($slide['img']) }}" alt="{{ $slide['title'] }}" loading="{{ $i===0?'eager':'lazy' }}">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <h1>{{ $slide['title'] }}</h1>
+                <p>{{ $slide['desc'] }}</p>
+                <div class="slide-buttons">
+                    <a href="{{ route('villages.index') }}" class="btn btn-red btn-lg">Explore Villages</a>
+                    <a href="{{ route('packages.index') }}" class="btn btn-outline btn-lg">View Packages</a>
+                </div>
+            </div>
         </div>
+        @endforeach
+    </div>
+    <button class="slider-prev" onclick="changeSlide(-1)"><i class="bi bi-chevron-left"></i></button>
+    <button class="slider-next" onclick="changeSlide(1)"><i class="bi bi-chevron-right"></i></button>
+    <div class="slider-dots">
+        @foreach($slides as $i => $slide)
+        <span class="dot {{ $i===0?'active':'' }}" onclick="goSlide({{ $i }})"></span>
+        @endforeach
     </div>
 </section>
 

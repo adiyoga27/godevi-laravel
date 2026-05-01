@@ -42,7 +42,7 @@ class PackageController extends Controller
 
     public function show(string $slug, SeoService $seo)
     {
-        $package = Package::active()->where('slug', $slug)
+        $package = Package::where('slug', $slug)
             ->with(['category', 'village', 'translations', 'images', 'reviews' => fn($q) => $q->approved()])
             ->withAvg('reviews as avg_rating', 'rating')
             ->withCount('reviews')
